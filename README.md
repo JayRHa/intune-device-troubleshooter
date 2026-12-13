@@ -30,12 +30,20 @@ The tool uses Microsoft Graph `beta` profile.
 
 ## Quickstart
 
+### Investigate a device
+
+Preview [a fictional device](tests/device.json) or run `./tests/Validate-XamlBindings.ps1` offline. The test checks the sample against the actual grid bindings. [Intune Evidence CLI](https://github.com/JayRHa/intune-evidence-cli) provides a JSON workflow for collecting evidence. The desktop tool requests the [full scope list](#graph-scopes-requested-by-the-tool) at sign-in even if you only inspect a device.
+
+### Run an action
+
+Sync and power actions require `DeviceManagementManagedDevices.PrivilegedOperations.All` and the appropriate role. A remediation may also create a group, add members and change assignments. Review group and script write permissions with your tenant administrator, confirm the device ID and use an isolated pilot before triggering one.
+
 ```powershell
 git clone https://github.com/JayRHa/intune-device-troubleshooter.git
 cd intune-device-troubleshooter
 ```
 
-Unblock bundled DLLs once (recommended):
+Verify the origin and integrity of the bundled libraries first. Only unblock files you have approved.
 
 ```powershell
 Get-ChildItem .\libaries\*.dll | Unblock-File
@@ -44,7 +52,7 @@ Get-ChildItem .\libaries\*.dll | Unblock-File
 Run the app:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\Start-DeviceTroubleshooter.ps1
+powershell -NoProfile -File .\Start-DeviceTroubleshooter.ps1
 ```
 
 The script installs `Microsoft.Graph` automatically if it is missing.
@@ -103,13 +111,6 @@ The group prefix can be adjusted in `Start-DeviceTroubleshooter.ps1`.
 - Startup fails while loading DLLs: run `Get-ChildItem .\libaries\*.dll | Unblock-File`
 - Graph sign-in fails: ensure Microsoft Graph outbound access, allowed consent for scopes, and sufficient Intune/Entra role permissions
 - Remediation does not apply: check group creation/member add and verify remediation assignment + device eligibility in Intune
-
-## Author
-
-- Jannik Reinhard
-- Website: https://jannikreinhard.com
-- X: https://x.com/jannik_reinhard
-- LinkedIn: https://www.linkedin.com/in/jannik-r/
 
 ## License
 

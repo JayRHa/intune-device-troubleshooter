@@ -1,0 +1,10 @@
+{
+  "DeviceName": "LAPTOP-DEMO",
+  "DeviceManagedBy": "Intune",
+  "DeviceOwnership": "Company",
+  "DeviceCompliance": "Compliant",
+  "DeviceOS": "Windows",
+  "DeviceOSVersion": "11",
+  "DeviceLastCheckin": "2026-03-15T10:00:00Z",
+  "DevicePrimaryUser": "demo@example.invalid"
+}

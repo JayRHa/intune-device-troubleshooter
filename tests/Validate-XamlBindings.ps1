@@ -29,3 +29,14 @@ if ($missingControls) {
 }
 
 Write-Host "Validated $($controlNames.Count) named controls and $($referencedControls.Count) PowerShell references."
+
+$sample = Get-Content "$PSScriptRoot/device.json" -Raw | ConvertFrom-Json
+$grid = $xaml.SelectSingleNode("//*[@*[local-name()='Name']='DataGridAllDevices']")
+$bindings = @($grid.SelectNodes('.//*[@Binding]') | ForEach-Object {
+    if ($_.Binding -match '^\{Binding (\w+)\}$') { $Matches[1] }
+})
+if ($bindings.Count -lt 8) { throw 'Device grid bindings missing' }
+foreach ($key in $bindings) {
+    if ($key -notin $sample.PSObject.Properties.Name) { throw "Missing sample field $key" }
+}
+Write-Host "Verified sample for $($bindings.Count) device columns."
